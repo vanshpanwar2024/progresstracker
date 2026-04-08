@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Monthly Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar / Meal Tracker -->
+    <aside class="meal-sidebar">
+        <div class="meal-header">
+            <h2 class="section-title">Meal Tracker</h2>
+            <p id="meal-date-display" class="meal-date">Select a day...</p>
+        </div>
+        <form id="meal-form" class="meal-form">
+            <div class="input-group">
+                <label>Breakfast</label>
+                <input type="text" id="meal-1" class="base-input" placeholder="What did you eat?" disabled>
+            </div>
+            <div class="input-group">
+                <label>Morning Snack</label>
+                <input type="text" id="meal-2" class="base-input" placeholder="What did you eat?" disabled>
+            </div>
+            <div class="input-group">
+                <label>Lunch</label>
+                <input type="text" id="meal-3" class="base-input" placeholder="What did you eat?" disabled>
+            </div>
+            <div class="input-group">
+                <label>Evening Snack</label>
+                <input type="text" id="meal-4" class="base-input" placeholder="What did you eat?" disabled>
+            </div>
+            <div class="input-group">
+                <label>Dinner</label>
+                <input type="text" id="meal-5" class="base-input" placeholder="What did you eat?" disabled>
+            </div>
+        </form>
+
+        <div class="input-group tracker-extra">
+            <label>Total Steps Walked</label>
+            <input type="number" id="steps-input" class="base-input" placeholder="e.g. 10000" disabled>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <!-- Monthly Calendar View -->
+        <div id="calendar-view" class="view active">
+        <header class="calendar-header">
+            <div class="month-progress-section" id="month-progress-section">
+                <div class="progress-header">
+                    <span class="progress-text">Green Days</span>
+                    <span class="progress-percentage" id="month-progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="month-progress-bar-fill"></div>
+                </div>
+            </div>
+            <h1 class="page-title">Planner</h1>
+            <div class="month-controls">
+                <button id="prev-month" class="icon-btn">&larr;</button>
+                <h2 id="current-month-year" class="month-subtitle">Month Year</h2>
+                <button id="next-month" class="icon-btn">&rarr;</button>
+            </div>
+            <div class="weekdays">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+        </header>
+        <div class="calendar-grid" id="calendar-grid">
+            <!-- Date Boxes injected by JS -->
+        </div>
+    </div>
+
+    <!-- Specific Day View -->
+    <div id="day-view" class="view day-view-container">
+        <div class="day-card">
+            <header class="day-header">
+                <button id="btn-back" class="text-btn">&larr; Back to Calendar</button>
+                <h2 id="selected-date-display" class="day-title">Date</h2>
+            </header>
+
+            <div class="progress-section" id="progress-section" style="display: none;">
+                <div class="progress-header">
+                    <span class="progress-text">Daily Progress</span>
+                    <span class="progress-percentage" id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <form id="todo-form" class="todo-form">
+                <div class="input-group">
+                    <input type="text" id="todo-input" class="base-input" placeholder="What needs to be done?" required>
+                </div>
+                
+                <div class="time-inputs">
+                    <div class="time-group">
+                        <label for="start-time">From</label>
+                        <input type="time" id="start-time" class="base-input" required>
+                    </div>
+                    <div class="time-group">
+                        <label for="end-time">To</label>
+                        <input type="time" id="end-time" class="base-input" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Add Task</button>
+            </form>
+
+            <div class="todo-container">
+                <h3 class="section-title">Schedule</h3>
+                <ul id="todo-list" class="todo-list">
+                    <!-- Todos injected here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
